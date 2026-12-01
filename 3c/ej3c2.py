@@ -76,16 +76,16 @@ def clientes_de_ciudad(ciudad):
     """
     Devuelve los clientes de la ciudad indicada, sin distinguir mayúsculas.
     """
-    # TODO: Implementa la consulta
-    pass
+    clientes = Cliente.objects.filter(ciudad__iexact=ciudad)
+    return clientes
 
 
 def pedidos_pendientes():
     """
     Devuelve los pedidos que todavía no se han pagado, del más caro al más barato.
     """
-    # TODO: Implementa la consulta
-    pass
+    pedidos = Pedido.objects.filter(pagado=False).order_by("-importe")
+    return pedidos
 
 
 def pedidos_caros(minimo):
@@ -93,24 +93,24 @@ def pedidos_caros(minimo):
     Devuelve los pedidos con un importe mayor o igual que `minimo`, cargando
     también el cliente de cada pedido con select_related().
     """
-    # TODO: Implementa la consulta
-    pass
+    pedidos_caros = Pedido.objects.filter(importe__gte=minimo).select_related("cliente")
+    return pedidos_caros
 
 
 def buscar_clientes(texto):
     """
     Devuelve los clientes cuyo nombre o email contienen el texto indicado.
     """
-    # TODO: Implementa la consulta
-    pass
+    clientes = Cliente.objects.filter(Q(nombre__icontains=texto) | Q(email__icontains=texto))
+    return clientes
 
 
 def total_gastado(cliente):
     """
     Devuelve la suma de los importes de los pedidos del cliente.
     """
-    # TODO: Implementa la consulta
-    pass
+    suma = cliente.pedidos.aggregate(total=Sum("importe"))["total"]
+    return suma if suma is not None else Decimal("0")
 
 
 def ranking_clientes():
@@ -118,13 +118,13 @@ def ranking_clientes():
     Devuelve los clientes con el número de pedidos en el atributo `num_pedidos`,
     ordenados de más a menos pedidos y, a igualdad, por nombre.
     """
-    # TODO: Implementa la consulta
-    pass
+    clientes = Cliente.objects.annotate(num_pedidos=Count("pedidos")).order_by("-num_pedidos", "nombre")
+    return clientes
 
 
 def nombres_de_clientes():
     """
     Devuelve una lista con los nombres de todos los clientes.
     """
-    # TODO: Implementa la consulta
-    pass
+    lista_nombres = list(Cliente.objects.values_list("nombre", flat=True))
+    return lista_nombres

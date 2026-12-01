@@ -1,4 +1,7 @@
-{# TODO: Extiende "ej3e1/base.html" ({% extends %}) y define:
-   - el bloque `titulo` con el texto "Inicio"
-   - el bloque `contenido` con <p class="mensaje">Hola, {{ nombre }}</p>
-#}
+{% extends "ej3e1/base.html" %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+<p class="mensaje">Hola, {{ nombre }}</p>
+{% endblock %}

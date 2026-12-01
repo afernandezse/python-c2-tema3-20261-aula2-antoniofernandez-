@@ -46,8 +46,7 @@ def renderizar_tabla(productos):
     Renderiza la plantilla 'ej3d2/tabla.html' con la lista de productos indicada y
     devuelve el HTML generado.
     """
-    # TODO: Renderiza la plantilla y devuelve el HTML
-    pass
+    return render_to_string("ej3d2/tabla.html", {"productos": productos})
 
 
 if __name__ == "__main__":

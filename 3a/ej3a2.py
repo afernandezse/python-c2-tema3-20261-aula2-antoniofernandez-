@@ -76,8 +76,22 @@ def coleccion_tareas(request):
     """
     global ULTIMO_ID
 
-    # TODO: Implementa la vista
-    pass
+    if request.method == "GET":
+        return JsonResponse({"tareas": list(TAREAS.values())}, status=200)
+    elif request.method == "POST":
+        data = _leer_json(request)
+        if not data or "titulo" not in data:
+            return JsonResponse({"error": "Datos inválidos"}, status=400)
+        ULTIMO_ID += 1
+        tarea = {
+            "id": ULTIMO_ID,
+            "titulo": data["titulo"],
+            "hecha": data.get("hecha", False)
+        }
+        TAREAS[ULTIMO_ID] = tarea
+        return JsonResponse(tarea, status=201)
+    else:
+        return HttpResponse(status=405)
 
 
 @csrf_exempt
@@ -87,13 +101,31 @@ def recurso_tarea(request, tarea_id):
     - PUT: actualiza la tarea y la devuelve con código 200.
     - DELETE: elimina la tarea y devuelve una respuesta vacía con código 204.
     """
-    # TODO: Implementa la vista
-    pass
 
+    tarea = TAREAS.get(tarea_id)
+    if not tarea:
+        return JsonResponse({"error": "Tarea no encontrada"}, status=404)
+    else:
+        if request.method == "PUT":
+            data = _leer_json(request)
+            if not isinstance(data, dict):
+                return JsonResponse({"error": "Datos inválidos"}, status=400)
+
+            for campo in ("titulo", "hecha"):
+                if campo in data:
+                    tarea[campo] = data[campo]
+            return JsonResponse(tarea, status=200)
+        elif request.method == "DELETE":
+            del TAREAS[tarea_id]
+            return HttpResponse(status=204)
+        else:
+            return HttpResponse(status=405)
 
 # Rutas de la API: /api/tareas/ y /api/tareas/<id>/
-# TODO: Define las rutas de la API usando path()
-urlpatterns = []
+urlpatterns = [
+    path('api/tareas/', coleccion_tareas),
+    path('api/tareas/<int:tarea_id>/', recurso_tarea),
+]
 
 if __name__ == "__main__":
     from django.conf import settings

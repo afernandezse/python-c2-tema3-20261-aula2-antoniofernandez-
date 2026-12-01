@@ -46,8 +46,7 @@ def renderizar_ficha(empleado):
     Renderiza la plantilla 'ej3d1/ficha.html' con el empleado indicado y devuelve
     el HTML generado.
     """
-    # TODO: Renderiza la plantilla y devuelve el HTML
-    pass
+    return render_to_string("ej3d1/ficha.html", {"empleado": empleado})
 
 
 if __name__ == "__main__":

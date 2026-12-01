@@ -46,8 +46,12 @@ def lista_libros(request):
     Devuelve la lista de libros en formato JSON: {"libros": [...]}.
     Si la petición incluye el parámetro `genero`, filtra los libros por ese género.
     """
-    # TODO: Implementa la vista
-    pass
+    genero = request.GET.get('genero')
+    if genero:
+        libros = [libro for libro in LIBROS if libro['genero'].lower() == genero.lower()]
+    else:
+        libros = LIBROS
+    return JsonResponse({"libros": libros})
 
 
 def detalle_libro(request, libro_id):
@@ -55,13 +59,19 @@ def detalle_libro(request, libro_id):
     Devuelve el libro cuyo identificador es `libro_id`.
     Si no existe, devuelve {"error": "Libro no encontrado"} con código 404.
     """
-    # TODO: Implementa la vista
-    pass
+    libro = next((libro for libro in LIBROS if libro['id'] == libro_id), None)
+    if libro:
+        return JsonResponse(libro)
+    else:
+        return JsonResponse({"error": "Libro no encontrado"}, status=404)
 
 
 # Rutas de la API: /api/libros/ y /api/libros/<id>/
-# TODO: Define las rutas de la API usando path()
-urlpatterns = []
+
+urlpatterns = [
+    path('api/libros/', lista_libros),
+    path('api/libros/<int:libro_id>/', detalle_libro),
+]
 
 if __name__ == "__main__":
     from django.conf import settings

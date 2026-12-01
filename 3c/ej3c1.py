@@ -44,16 +44,16 @@ class Autor(models.Model):
     Autor de uno o varios libros.
     """
 
-    # TODO: Define los campos `nombre` y `nacionalidad`
+    nombre = models.CharField(max_length=100)
+    nacionalidad = models.CharField(max_length=50, blank=True)
 
     class Meta:
         # Los modelos de los ejercicios pertenecen a la aplicación 'ejercicios'.
         app_label = "ejercicios"
-        # TODO: Ordena los autores por nombre de forma ascendente
+        ordering = ["nombre"]
 
     def __str__(self):
-        # TODO: Devuelve el nombre del autor
-        pass
+        return self.nombre
 
 
 class Libro(models.Model):
@@ -61,31 +61,30 @@ class Libro(models.Model):
     Libro escrito por un autor.
     """
 
-    # TODO: Define los campos `titulo`, `anio` y `autor`
+    titulo = models.CharField(max_length=200)
+    anio = models.IntegerField()
+    autor = models.ForeignKey(Autor, on_delete=models.CASCADE, related_name="libros")
 
     class Meta:
         app_label = "ejercicios"
         ordering = ["anio"]
 
     def __str__(self):
-        # TODO: Devuelve "<titulo> (<anio>)"
-        pass
+        return f"{self.titulo} ({self.anio})"
 
 
 def crear_autor(nombre, nacionalidad=""):
     """
     Crea y devuelve un autor.
     """
-    # TODO: Implementa la función
-    pass
+    return Autor.objects.create(nombre=nombre, nacionalidad=nacionalidad)
 
 
 def crear_libro(titulo, anio, autor):
     """
     Crea y devuelve un libro asociado al autor indicado.
     """
-    # TODO: Implementa la función
-    pass
+    return Libro.objects.create(titulo=titulo, anio=anio, autor=autor)
 
 
 def libros_de_autor(nombre_autor):
@@ -93,8 +92,11 @@ def libros_de_autor(nombre_autor):
     Devuelve un QuerySet con los libros del autor cuyo nombre se indica.
     Si el autor no existe, el QuerySet estará vacío.
     """
-    # TODO: Implementa la consulta
-    pass
+    autor = Autor.objects.filter(nombre=nombre_autor).first()
+    if autor:
+        return Libro.objects.filter(autor=autor)
+    else:
+        return Libro.objects.none()
 
 
 def actualizar_anio(titulo, nuevo_anio):
@@ -102,13 +104,18 @@ def actualizar_anio(titulo, nuevo_anio):
     Actualiza el año del libro con ese título y devuelve el libro actualizado.
     Si el libro no existe, devuelve None.
     """
-    # TODO: Implementa la función
-    pass
+    libro = Libro.objects.filter(titulo=titulo).first()
+    if libro:
+        libro.anio = nuevo_anio
+        libro.save()
+        return libro
+    else:
+        return None
 
 
 def eliminar_libro(titulo):
     """
     Elimina el libro con ese título y devuelve el número de libros eliminados.
     """
-    # TODO: Implementa la función
-    pass
+    return Libro.objects.filter(titulo=titulo).delete()[0]
+

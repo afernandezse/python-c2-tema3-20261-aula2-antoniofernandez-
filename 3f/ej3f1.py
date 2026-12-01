@@ -75,15 +75,22 @@ class Articulo(models.Model):
         return self.nombre
 
 
-# TODO: Registra esta clase para el modelo Categoria en `sitio` con @admin.register()
 class CategoriaAdmin(admin.ModelAdmin):
     """Configuración del panel de administración para las categorías."""
 
-    # TODO: Define list_display y search_fields
+    list_display = ("nombre", "activa")
+    search_fields = ("nombre",)
 
 
-# TODO: Registra esta clase para el modelo Articulo en `sitio` con @admin.register()
+sitio.register(Categoria, CategoriaAdmin)
+
+
+@admin.register(Articulo, site=sitio)
 class ArticuloAdmin(admin.ModelAdmin):
     """Configuración del panel de administración para los artículos."""
 
-    # TODO: Define list_display, list_filter, search_fields, ordering y list_per_page
+    list_display = ("nombre", "categoria", "precio", "stock")
+    list_filter = ("categoria", "disponible")
+    search_fields = ("nombre", "descripcion")
+    ordering = ("nombre",)
+    list_per_page = 25

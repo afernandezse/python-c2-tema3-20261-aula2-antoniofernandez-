@@ -14,15 +14,26 @@
             <th>Precio</th>
             <th>Stock</th>
         </tr>
-        {# TODO: Recorre los productos con {% for %} y genera un <tr> por producto con:
-           1. <td class="numero"> con la posición empezando en 1 (forloop.counter)
-           2. <td class="nombre"> con el nombre del producto
-           3. <td class="precio"> con el precio con dos decimales y " €"
-           4. <td class="stock"> con "Sin stock", "Últimas unidades" o "Disponible"
-           Usa {% empty %} para generar <tr class="vacia"><td>No hay productos</td></tr>
-        #}
+        {% for producto in productos %}
+        <tr>
+            <td class="numero">{{ forloop.counter }}</td>
+            <td class="nombre">{{ producto.nombre }}</td>
+            <td class="precio">{{ producto.precio|floatformat:2 }} €</td>
+            <td class="stock">
+                {% if producto.stock == 0 %}
+                    Sin stock
+                {% elif producto.stock < 5 %}
+                    Últimas unidades
+                {% else %}
+                    Disponible
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr class="vacia"><td>No hay productos</td></tr>
+        {% endfor %}
     </table>
 
-    {# TODO: Añade <p class="total">Total: N productos</p> usando el filtro length #}
+    <p class="total">Total: {{ productos|length }} productos</p>
 </body>
 </html>

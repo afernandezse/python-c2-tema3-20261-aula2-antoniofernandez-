@@ -5,13 +5,11 @@
     <title>Ficha de empleado</title>
 </head>
 <body>
-    {# TODO: Completa la ficha del empleado:
-       1. <h1> con el nombre capitalizado (filtro title)
-       2. <p class="puesto"> con el puesto en mayúsculas (filtro upper)
-       3. <p class="salario"> con el salario con dos decimales (filtro floatformat) y el símbolo €
-       4. <p class="alta"> con la fecha de alta en formato "d/m/Y" (filtro date)
-       5. <p class="telefono"> con el teléfono o "No disponible" si está vacío (filtro default)
-       6. <p class="estado"> con "Activo" o "Inactivo" según empleado.activo (etiqueta {% if %})
-    #}
+    <h1>{{ empleado.nombre|title }}</h1>
+    <p class="puesto">{{ empleado.puesto|upper }}</p>
+    <p class="salario">{{ empleado.salario|floatformat:2 }} €</p>
+    <p class="alta">{{ empleado.fecha_alta|date:"d/m/Y" }}</p>
+    <p class="telefono">{{ empleado.telefono|default:"No disponible" }}</p>
+    <p class="estado">{% if empleado.activo %}Activo{% else %}Inactivo{% endif %}</p>
 </body>
 </html>

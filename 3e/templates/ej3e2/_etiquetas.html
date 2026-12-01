@@ -1,1 +1,5 @@
-{# TODO: Crea el fragmento reutilizable: un <ul class="etiquetas"> con un <li> por etiqueta #}
+<ul class="etiquetas">
+    {% for etiqueta in etiquetas %}
+        <li>{{ etiqueta }}</li>
+    {% endfor %}
+</ul>

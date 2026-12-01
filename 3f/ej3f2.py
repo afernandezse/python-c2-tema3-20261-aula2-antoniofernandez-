@@ -65,10 +65,32 @@ class Producto(models.Model):
 class ProductoAdmin(admin.ModelAdmin):
     """Configuración avanzada del panel de administración de productos."""
 
-    # TODO: Define list_display, readonly_fields, fieldsets y actions
+    list_display = ("nombre", "sku", "precio", "estado_stock")
+    readonly_fields = ("creado",)
+    fieldsets = (
+        (
+            "Información básica",
+            {"fields": ("nombre", "sku")},
+        ),
+        (
+            "Inventario",
+            {"fields": ("precio", "stock", "agotado")},
+        ),
+        (
+            "Metadatos",
+            {"fields": ("creado",), "classes": ("collapse",)},
+        ),
+    )
+    actions = ("marcar_como_agotado",)
 
-    # TODO: Define el método estado_stock(), decorado con
-    # @admin.display(description="Estado")
+    @admin.display(description="Estado")
+    def estado_stock(self, producto):
+        if producto.stock == 0:
+            return "Sin stock"
+        if producto.stock < 10:
+            return "Stock bajo"
+        return "Stock suficiente"
 
-    # TODO: Define la acción marcar_como_agotado(), decorada con
-    # @admin.action(description="Marcar como agotado")
+    @admin.action(description="Marcar como agotado")
+    def marcar_como_agotado(self, request, queryset):
+        queryset.update(agotado=True, stock=0)

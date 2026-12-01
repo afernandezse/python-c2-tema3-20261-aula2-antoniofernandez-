@@ -54,16 +54,17 @@ def obtener_cursos():
     """
     Devuelve la lista de todos los cursos.
     """
-    # TODO: Implementa la función
-    pass
+    return CURSOS
 
 
 def buscar_curso(slug):
     """
     Devuelve el curso cuyo `slug` coincide con el indicado, o None si no existe.
     """
-    # TODO: Implementa la función
-    pass
+    for curso in CURSOS:
+        if curso["slug"] == slug:
+            return curso
+    return None
 
 
 # --- Vistas -----------------------------------------------------------------
@@ -71,8 +72,8 @@ def lista_cursos(request):
     """
     Muestra el listado de cursos usando la plantilla 'ej3b1/lista_cursos.html'.
     """
-    # TODO: Implementa la vista
-    pass
+    cursos = obtener_cursos()
+    return render(request, 'ej3b1/lista_cursos.html', {'cursos': cursos})
 
 
 def detalle_curso(request, slug):
@@ -80,13 +81,17 @@ def detalle_curso(request, slug):
     Muestra un curso concreto usando la plantilla 'ej3b1/detalle_curso.html'.
     Si el curso no existe, lanza Http404.
     """
-    # TODO: Implementa la vista
-    pass
+    curso = buscar_curso(slug)
+    if not curso:
+        raise Http404("Curso no encontrado")
+    return render(request, 'ej3b1/detalle_curso.html', {'curso': curso})
 
 
 # --- Rutas (controlador frontal) --------------------------------------------
-# TODO: Define las rutas del catálogo usando path()
-urlpatterns = []
+urlpatterns = [
+    path('cursos/', lista_cursos, name='lista-cursos'),
+    path('cursos/<slug:slug>/', detalle_curso, name='detalle-curso'),
+]
 
 if __name__ == "__main__":
     from django.conf import settings

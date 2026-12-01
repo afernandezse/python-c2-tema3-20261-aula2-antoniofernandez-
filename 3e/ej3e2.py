@@ -48,8 +48,7 @@ def renderizar_articulo(entrada):
     """
     Renderiza la plantilla 'ej3e2/articulo.html' con la entrada indicada.
     """
-    # TODO: Renderiza la plantilla y devuelve el HTML
-    pass
+    return render_to_string("ej3e2/articulo.html", {"entrada": entrada})
 
 
 if __name__ == "__main__":

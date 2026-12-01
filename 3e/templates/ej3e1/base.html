@@ -1,7 +1,12 @@
-{# TODO: Crea la plantilla base con:
-   1. <title> con el bloque `titulo` y el valor por defecto "Escuela de Programación"
-   2. <h1 class="marca">Escuela de Programación</h1>
-   3. <main> con el bloque `contenido` (vacío por defecto)
-   4. <footer class="pie"> con el bloque `pie`, con el contenido por defecto
-      "Todos los derechos reservados"
-#}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>{% block titulo %}Escuela de Programación{% endblock %}</title>
+</head>
+<body>
+    <h1 class="marca">Escuela de Programación</h1>
+    <main>{% block contenido %}{% endblock %}</main>
+    <footer class="pie">{% block pie %}Todos los derechos reservados{% endblock %}</footer>
+</body>
+</html>

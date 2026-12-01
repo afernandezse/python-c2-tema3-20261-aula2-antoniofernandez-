@@ -66,13 +66,24 @@ class InscripcionView(View):
 
     def get(self, request):
         """Muestra el formulario vacío."""
-        # TODO: Implementa el método
-        pass
+        return render(request, "ej3b2/inscripcion.html", {"errores": []})
 
     def post(self, request):
         """Valida el formulario y, si es correcto, redirige a la página de gracias."""
-        # TODO: Implementa el método
-        pass
+        nombre = request.POST.get("nombre")
+        email = request.POST.get("email")
+
+        errores = []
+        if not nombre:
+            errores.append("El nombre es obligatorio")
+        if "@" not in email:
+            errores.append("El email no es válido")
+
+        if errores:
+            return render(request, "ej3b2/inscripcion.html", {"errores": errores, "nombre": nombre, "email": email})
+        else:
+            guardar_inscripcion(nombre, email)
+            return redirect("gracias")
 
 
 def gracias(request):
@@ -80,11 +91,13 @@ def gracias(request):
     Muestra la confirmación de la inscripción y el total de inscritos.
     """
     # TODO: Implementa la vista
-    pass
+    return render(request, "ej3b2/gracias.html", {"total": len(INSCRIPCIONES)})
 
 
-# TODO: Define las rutas del formulario usando path()
-urlpatterns = []
+urlpatterns = [
+    path("inscripcion/", InscripcionView.as_view(), name="inscripcion"),
+    path("gracias/", gracias, name="gracias"),
+]
 
 if __name__ == "__main__":
     from django.conf import settings

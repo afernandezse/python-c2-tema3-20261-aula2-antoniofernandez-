@@ -47,16 +47,14 @@ def renderizar_inicio(nombre):
     """
     Renderiza la plantilla 'ej3e1/inicio.html' con el nombre indicado.
     """
-    # TODO: Renderiza la plantilla y devuelve el HTML
-    pass
+    return render_to_string("ej3e1/inicio.html", {"nombre": nombre})
 
 
 def renderizar_contacto(email):
     """
     Renderiza la plantilla 'ej3e1/contacto.html' con el email indicado.
     """
-    # TODO: Renderiza la plantilla y devuelve el HTML
-    pass
+    return render_to_string("ej3e1/contacto.html", {"email": email})
 
 
 if __name__ == "__main__":
